@@ -147,6 +147,10 @@ import dj_database_url
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+DJANGO_ADMIN_USERNAME = os.environ.get("DJANGO_ADMIN_USERNAME")
+DJANGO_ADMIN_PASSWORD = os.environ.get("DJANGO_ADMIN_PASSWORD")
+DJANGO_ADMIN_EMAIL = os.environ.get("DJANGO_ADMIN_EMAIL")
+
 # -------------------------
 # SECURITY
 # -------------------------
