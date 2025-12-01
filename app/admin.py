@@ -6,11 +6,80 @@ from .models import (
     CropEntry,
     CropImage
 )
+from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
+from django import forms
 
 # ============================
 #   USER ADMIN
 # ============================
-admin.site.register(User)
+# ============================
+#   CUSTOM USER ADMIN FORM
+# ============================
+class CustomUserAdminForm(forms.ModelForm):
+    class Meta:
+        model = User
+        fields = '__all__'
+
+
+# ============================
+#   CUSTOM USER ADMIN
+# ============================
+@admin.register(User)
+class UserAdmin(BaseUserAdmin):
+    add_form = CustomUserAdminForm
+    form = CustomUserAdminForm
+    model = User
+
+    # Fields shown in admin user list
+    list_display = (
+        'username',
+        'email',
+        'role',
+        'mobile_no',
+        'is_staff',
+        'is_active',
+        'date_joined'
+    )
+
+    list_filter = ('role', 'is_staff', 'is_active')
+
+    # Enable search by username & email
+    search_fields = ('username', 'email')
+    ordering = ('date_joined',)
+
+    # ============================
+    #   CUSTOM FIELD GROUPS
+    # ============================
+    fieldsets = (
+        ('Login Details', {
+            'fields': ('username', 'email', 'password')
+        }),
+        ('Personal Info', {
+            'fields': ('mobile_no', 'address', 'profile_picture')
+        }),
+        ('Role & Permissions', {
+            'fields': ('role', 'is_active', 'is_staff', 'is_superuser', 'groups', 'user_permissions')
+        }),
+        ('Important Dates', {
+            'fields': ('last_login', 'date_joined')
+        }),
+    )
+
+    add_fieldsets = (
+        (None, {
+            'classes': ('wide',),
+            'fields': (
+                'username',
+                'email',
+                'password1',
+                'password2',
+                'role',
+                'mobile_no',
+                'is_active',
+                'is_staff'
+            )
+        }),
+    )
 
 
 # ============================
